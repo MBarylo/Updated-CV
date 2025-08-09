@@ -57,15 +57,38 @@
 }
 
 .info {
+  padding-left: 50px; /* такий самий як у .headerText */
+  padding-right: 50px;
+  padding-top: 20px; /* відступ зверху */
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 15px;
+  flex-direction: column;
+}
+
+.general {
+  display: flex;
+  flex-direction: row; /* щоб підпис і список були зверху вниз */
+  gap: 30px; /* відстань між підписом та списком */
 }
 
 .gen {
   font-family: 'Tinos', serif;
   font-weight: 700;
   font-style: normal;
-  font-size: 30px;
+  color: green;
+}
+
+.ulli {
+  padding-left: 130px; /* відступ для списку від підпису */
+}
+
+hr {
+  width: 612px; /* довжина лінії */
+  height: 0.1px; /* товщина лінії */
+  background-color: black; /* колір */
+  border: none; /* прибираємо стандартну рамку */
+  margin: 20px 0; /* відступи зверху і знизу */
+}
+
+.ulli li {
+  margin-bottom: 8px; /* відстань між пунктами списку */
 }
