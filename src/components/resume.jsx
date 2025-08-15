@@ -1,11 +1,34 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import photo from './photo_2025-07-19_11-28-18.jpg'
+import { jsPDF } from 'jspdf'
+import html2canvas from 'html2canvas'
 import styles from './resume.module.css'
 
 function Resume() {
+  const resumeRef = useRef(null)
+
+  const downloadPDF = () => {
+    const element = resumeRef.current
+    if (!element) {
+      console.error('Resume block not found')
+      return
+    }
+    html2canvas(element, {
+      backgroundColor: '#ffffff', // білий фон
+      scale: 16, // збільшує деталізацію
+      useCORS: true,
+    }).then((canvas) => {
+      const imgData = canvas.toDataURL('image/png')
+      const pdf = new jsPDF('p', 'mm', 'a4')
+      const pdfWidth = pdf.internal.pageSize.getWidth()
+      const pdfHeight = (canvas.height * pdfWidth) / canvas.width
+      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight)
+      pdf.save('Resume.pdf')
+    })
+  }
   return (
     <div className={styles.main}>
-      <div className={styles.container}>
+      <div ref={resumeRef} className={styles.container}>
         <div className={styles.header}>
           <div className={styles.headerText}>
             <p className={styles.prof}>Junior WEB-developer</p>
@@ -37,7 +60,7 @@ function Resume() {
               </li>
             </ul>
           </section>
-          <hr />
+          <div className={styles.hr}></div>
           <section className={styles.general}>
             <p className={styles.gen}>Skills</p>
             <div className={styles.skills}>
@@ -46,7 +69,7 @@ function Resume() {
               <p>Communication | Strategic planning | Just funny guy ;)</p>
             </div>
           </section>
-          <hr />
+          <div className={styles.hr}></div>
           <section className={styles.general}>
             <p className={styles.gen}>Skills</p>
             <div className={styles.skills}>
@@ -55,7 +78,7 @@ function Resume() {
               <p>Graphic design | AI | UI/UX design</p>
             </div>
           </section>
-          <hr />
+          <div className={styles.hr}></div>
           <section className={styles.general}>
             <p className={styles.gen}>Education</p>
             <div className={styles.educ}>
@@ -93,7 +116,7 @@ function Resume() {
               </div>
             </div>
           </section>
-          <hr />
+          <div className={styles.hr}></div>
           <section className={styles.general}>
             <p className={styles.gen}>Languages</p>
             <div className={styles.educ}>
@@ -111,7 +134,10 @@ function Resume() {
               </div>
             </div>
           </section>
-          <hr />
+          <div className={styles.hr}></div>
+          <button className={styles.downloadBtn} onClick={downloadPDF}>
+            Download as PDF
+          </button>
         </div>
       </div>
     </div>

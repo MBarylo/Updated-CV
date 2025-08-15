@@ -86,10 +86,12 @@
   font-style: normal;
 }
 
-hr {
+.hr {
   width: auto; /* довжина лінії */
   height: 0.1px; /* товщина лінії */
   background-color: black; /* колір */
+  border: none;
+  border-top: 3px solid #000;
   border: none; /* прибираємо стандартну рамку */
 }
 
@@ -146,4 +148,18 @@ hr {
   display: flex;
   flex-direction: row;
   gap: 10px;
+}
+
+.downloadBtn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #4f6f64;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.downloadBtn:hover {
+  background-color: #3b544b;
 }
