@@ -3,7 +3,7 @@
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  height: 100vh;
+  height: 200vh;
   background-size: cover;
   text-align: left;
   transition: opacity 0.5s ease;
@@ -14,6 +14,8 @@
   border: 2px solid black;
   border-radius: 5px;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  height: 297mm;
+  width: 210mm;
   display: block;
   align-items: flex-start;
 }
@@ -59,7 +61,6 @@
 .info {
   padding-left: 50px; /* такий самий як у .headerText */
   padding-right: 50px;
-  padding-top: 20px; /* відступ зверху */
   display: flex;
   flex-direction: column;
 }
@@ -68,6 +69,7 @@
   display: flex;
   flex-direction: row; /* щоб підпис і список були зверху вниз */
   gap: 30px; /* відстань між підписом та списком */
+  padding: 20px 0 10px 0;
 }
 
 .gen {
@@ -78,17 +80,70 @@
 }
 
 .ulli {
-  padding-left: 130px; /* відступ для списку від підпису */
+  margin-left: 130px; /* відступ для списку від підпису */
+  font-family: 'Tinos', serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 hr {
-  width: 612px; /* довжина лінії */
+  width: auto; /* довжина лінії */
   height: 0.1px; /* товщина лінії */
   background-color: black; /* колір */
   border: none; /* прибираємо стандартну рамку */
-  margin: 20px 0; /* відступи зверху і знизу */
 }
 
 .ulli li {
   margin-bottom: 8px; /* відстань між пунктами списку */
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-left: 218px;
+  font-family: 'Tinos', serif;
+  font-weight: 400;
+  font-style: normal;
+  padding-bottom: 10px;
+}
+
+.educ {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-left: 185px;
+
+  padding-bottom: 10px;
+}
+
+.educSchool {
+  font-family: 'Tinos', serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.educText {
+  font-family: 'Tinos', serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.school {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-left: 18px;
+}
+
+.educ1 {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
 }
