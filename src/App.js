@@ -9,9 +9,16 @@ function App() {
   const handleEnter = () => {
     setShowInterview(false)
   }
+  const handleBack = () => {
+    setShowInterview(true)
+  }
   return (
     <div className="App">
-      {showInterview ? <Interview onEnter={handleEnter} /> : <Resume />}
+      {showInterview ? (
+        <Interview onEnter={handleEnter} />
+      ) : (
+        <Resume onBack={handleBack} />
+      )}
     </div>
   )
 }

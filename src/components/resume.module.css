@@ -1,12 +1,21 @@
 .main {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   height: 200vh;
   background-size: cover;
   text-align: left;
   transition: opacity 0.5s ease;
+  opacity: 0;
+}
+
+.fadeOut {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fadeIn {
   opacity: 1;
 }
 
@@ -110,6 +119,17 @@
   padding-bottom: 10px;
 }
 
+.interests {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-left: 143px;
+  font-family: 'Tinos', serif;
+  font-weight: 400;
+  font-style: normal;
+  padding-bottom: 10px;
+}
+
 .educ {
   display: flex;
   flex-direction: column;
@@ -150,16 +170,74 @@
   gap: 10px;
 }
 
-.downloadBtn {
+.buttons {
+  display: flex;
+  flex-wrap: wrap; /* якщо кнопок буде багато, перенесуться на новий рядок */
+  gap: 10px; /* відступи між кнопками */
+  justify-content: center; /* вирівнювання по центру */
   margin-top: 20px;
-  padding: 10px 20px;
-  background-color: #4f6f64;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
 }
 
-.downloadBtn:hover {
-  background-color: #3b544b;
+.button {
+  flex: 1; /* усі кнопки займають однакову ширину в рядку */
+  min-width: 140px; /* мінімальна ширина */
+  padding: 12px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.button:hover {
+  transform: scale(1.05);
+}
+
+/* варіанти кольорів */
+.preview {
+  composes: button;
+  background-color: #666;
+  color: white;
+}
+
+.preview:hover {
+  background-color: #555;
+}
+
+.download {
+  composes: button;
+  background-color: #007bff;
+  color: white;
+}
+
+.download:hover {
+  background-color: #0056b3;
+}
+
+.github {
+  composes: button;
+  background-color: #24292e;
+  color: white;
+}
+
+.github:hover {
+  background-color: #1a1e22;
+}
+
+.telegram {
+  composes: button;
+  background-color: #229ed9;
+  color: white;
+}
+
+.telegram:hover {
+  background-color: #1c8cc7;
+}
+
+.footer {
+  padding-left: 50px; /* такий самий як у .headerText */
+  padding-right: 50px;
+  display: flex;
+  flex-direction: column;
 }

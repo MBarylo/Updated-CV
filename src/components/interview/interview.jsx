@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import styles from './interview.module.css'
 import photo from './photo_2024-06-30_22-32-20.jpg'
 import inst from './instagram.png'
@@ -7,17 +7,25 @@ import teleg from './telegram.png'
 import steam from './steam.png'
 
 function Interview({ onEnter }) {
-  const [fadeOut, setFadeOut] = useState(false)
+  const [fadeState, setFadeState] = useState('') // '' | 'fadeIn' | 'fadeOut'
+
+  // при монтуванні → плавна поява
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setFadeState('fadeIn')
+    }, 50)
+    return () => clearTimeout(timer)
+  }, [])
 
   const handleClick = () => {
-    setFadeOut(true)
+    setFadeState(true)
     setTimeout(() => {
       onEnter()
     }, 500)
   }
 
   return (
-    <div className={`${styles.main} ${fadeOut ? styles.fadeOut : ''}`}>
+    <div className={`${styles.main} ${styles[fadeState]}`}>
       <div className={styles.container}>
         <img src={photo} className={styles.img} />
         <div className={styles.text}>
@@ -32,16 +40,16 @@ function Interview({ onEnter }) {
           </button>
           <p>You can find me there:</p>
           <div className={styles.social}>
-            <a href="https://instagram.com">
+            <a href="https://www.instagram.com/_kachka_matviiko_?igsh=MWF2aWFmY3l4enNuaw==">
               <img src={inst} className={styles.socmed} />
             </a>
-            <a href="https://telegram.org">
+            <a href="https://t.me/+Au_Re-4TMxsxNjUy">
               <img src={teleg} className={styles.socmed} />
             </a>
-            <a href="https://store.steampowered.com">
+            <a href="https://steamcommunity.com/profiles/76561199403592687/">
               <img src={steam} className={styles.socmed} />
             </a>
-            <a href="mailto:youremail@gmail.com">
+            <a href="mailto:matveybarilo06@gmail.com">
               <img src={gmail} className={styles.socmed} />
             </a>
           </div>

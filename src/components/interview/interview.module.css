@@ -7,12 +7,16 @@
   background-size: cover;
   text-align: center;
   transition: opacity 0.5s ease;
-  opacity: 1;
+  opacity: 0;
 }
 
 .fadeOut {
   opacity: 0;
   pointer-events: none;
+}
+
+.fadeIn {
+  opacity: 1;
 }
 
 .img {
