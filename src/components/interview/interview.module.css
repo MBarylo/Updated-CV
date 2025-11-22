@@ -69,3 +69,66 @@
   background-color: #000000;
   color: #ffffff;
 }
+
+@media (max-width: 480px) {
+  .img {
+    width: 90%;
+  }
+
+  .text h1 {
+    font-size: 1.2rem;
+  }
+
+  .text p {
+    font-size: 0.9rem;
+  }
+
+  .resumeButton {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+
+  .social {
+    gap: 15px;
+  }
+
+  .socmed {
+    width: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column; /* фото над текстом */
+    padding: 0;
+    margin: 40px 100px 40px 100px;
+  }
+
+  .img {
+    width: 100%; /* 🔹 фото розтягується на всю ширину контейнера */
+    height: auto;
+    display: block;
+    border-right: none; /* прибираємо праву межу */
+    border-bottom: 2px solid black;
+    margin: 0; /* 🔹 забираємо відступи */
+    padding: 0; /* 🔹 і паддінги, якщо були */
+    object-fit: cover; /* фото не деформується */
+  }
+
+  .text h1 {
+    font-size: 1.5rem;
+  }
+
+  .text p {
+    font-size: 1rem;
+  }
+
+  .socmed {
+    width: 25px;
+    padding: 5px;
+  }
+
+  .social {
+    gap: 20px;
+  }
+}

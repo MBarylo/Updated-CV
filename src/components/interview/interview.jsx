@@ -9,7 +9,6 @@ import steam from './steam.png'
 function Interview({ onEnter }) {
   const [fadeState, setFadeState] = useState('') // '' | 'fadeIn' | 'fadeOut'
 
-  // при монтуванні → плавна поява
   useEffect(() => {
     const timer = setTimeout(() => {
       setFadeState('fadeIn')
@@ -27,7 +26,7 @@ function Interview({ onEnter }) {
   return (
     <div className={`${styles.main} ${styles[fadeState]}`}>
       <div className={styles.container}>
-        <img src={photo} className={styles.img} />
+        <img src={photo} className={styles.img} alt="My profile" />
         <div className={styles.text}>
           <h1>Hello everyone!</h1>
           <p>My name is Matvii, I'm glad to see you in my personal website</p>
@@ -41,16 +40,16 @@ function Interview({ onEnter }) {
           <p>You can find me there:</p>
           <div className={styles.social}>
             <a href="https://www.instagram.com/_kachka_matviiko_?igsh=MWF2aWFmY3l4enNuaw==">
-              <img src={inst} className={styles.socmed} />
+              <img src={inst} className={styles.socmed} alt="instagram" />
             </a>
             <a href="https://t.me/+Au_Re-4TMxsxNjUy">
-              <img src={teleg} className={styles.socmed} />
+              <img src={teleg} className={styles.socmed} alt="telegram" />
             </a>
             <a href="https://steamcommunity.com/profiles/76561199403592687/">
-              <img src={steam} className={styles.socmed} />
+              <img src={steam} className={styles.socmed} alt="steam" />
             </a>
             <a href="mailto:matveybarilo06@gmail.com">
-              <img src={gmail} className={styles.socmed} />
+              <img src={gmail} className={styles.socmed} alt="gmail" />
             </a>
           </div>
         </div>

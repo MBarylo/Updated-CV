@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react'
-import photo from './photo_2025-07-19_11-28-18.jpg'
+
 import { jsPDF } from 'jspdf'
 import html2canvas from 'html2canvas'
 import styles from './resume.module.css'
@@ -27,7 +27,6 @@ function Resume({ onBack }) {
     })
   }
 
-  const [fadeOut, setFadeOut] = useState(false)
   const [fadeState, setFadeState] = useState('')
 
   const handleBack = () => {
@@ -56,13 +55,10 @@ function Resume({ onBack }) {
                 Hey, nice to meet you! Here you will get to know me better :)
               </p>
             </div>
-            {/* <img src={photo} className={styles.img} alt="" /> */}
           </div>
           <div className={styles.info}>
             <section className={styles.general}>
               <p className={styles.gen}>General information</p>
-
-              {/* <p>I'm from Kryvyi Rih (Ukraine) but now I live in Kalisz (Poland). I'm in third-year student at college. </p> */}
 
               <ul className={styles.ulli}>
                 <li>
@@ -157,7 +153,6 @@ function Resume({ onBack }) {
         </div>
       </div>
       <div className={styles.footer}>
-        {/* <div className={styles.hr}></div> */}
         <div className={styles.buttons}>
           <button className={styles.preview} onClick={handleBack}>
             ⬅ Back to preview
